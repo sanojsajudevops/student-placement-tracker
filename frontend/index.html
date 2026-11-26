@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12355b" />
+  <title>CampusTrack | Student Placement Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">CT</span><div><strong>CampusTrack</strong><small>STUDENT PLACEMENT TRACKER</small></div></div>
+    <span class="live"><i></i> Placement dashboard</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">TRAINING & PLACEMENT OFFICE</p><h1>Student placement overview</h1><p class="sub">Track student progress from training to successful placement.</p></div>
+      <button id="addButton" class="primary">＋ Add student</button>
+    </section>
+    <section class="stats">
+      <article class="stat"><span>Total students</span><strong id="totalCount">—</strong><small>In current student list</small></article>
+      <article class="stat"><span>Placed students</span><strong id="placedCount">—</strong><small>Successfully placed</small></article>
+      <article class="stat"><span>In interview</span><strong id="interviewCount">—</strong><small>Selection process ongoing</small></article>
+      <article class="stat"><span>Placement rate</span><strong id="rateCount">—</strong><small>Based on current list</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Student directory</h2><p>Search, review and update placement status.</p></div>
+        <input id="searchInput" type="search" placeholder="Search name, department or company…" aria-label="Search students" />
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>PASSING YEAR</th><th>STATUS</th><th>COMPANY</th><th>ACTION</th></tr></thead><tbody id="studentRows"><tr><td colspan="6">Loading students…</td></tr></tbody></table></div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <footer>CampusTrack · Demo project · Data is stored in backend memory and resets when the backend restarts.</footer>
+  </main>
+  <dialog id="studentDialog">
+    <form id="studentForm">
+      <div class="dialog-head"><div><p class="eyebrow">STUDENT RECORD</p><h2>Add student</h2></div><button type="button" id="closeDialog" class="close" aria-label="Close">×</button></div>
+      <label>Student name<input name="name" required maxlength="80" placeholder="e.g. Neha Kumar" /></label>
+      <div class="form-grid">
+        <label>Department<select name="department" required><option value="">Select</option><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option></select></label>
+        <label>Passing year<input name="year" type="number" min="2024" max="2035" value="2026" required /></label>
+      </div>
+      <label>Placement status<select name="status" required><option>Training</option><option>Interview</option><option>Placed</option><option>Not Placed</option></select></label>
+      <label>Company<input name="company" maxlength="80" placeholder="Company name (optional)" /></label>
+      <button class="primary full" type="submit">Save student</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
